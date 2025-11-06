@@ -31,14 +31,23 @@ func handleMatch(args []string) string {
 	data.DataLock.Lock()
 	defer data.DataLock.Unlock()
 	
-	if len(args) != 8 {
-		return "参数错误。正确格式: /match [用户1] [用户2] [用户3] [用户4] [点数1] [点数2] [点数3] [点数4]"
-	}
-	
+	// if len(args) < 8 {
+	// 	return "参数错误。正确格式: /match [用户1] [用户2] [用户3] [用户4] [点数1] [点数2] [点数3] [点数4] [日期(可选)]"
+	// }
+	matchtime := time.Now()
 	players := make([]string, 4)
 	userNames := args[0:4]
 	userIDs := make([]string, 4)
-	
+	if len(args)==9{
+		var err error
+		matchtime, err = time.Parse("2006/1/2", args[8])
+		if err != nil {
+			return "日期格式错误，请使用 YYYY/MM/DD 格式"
+		}
+		if matchtime.After(time.Now()) {
+			return "日期不能晚于当前时间"
+		}
+	}
 	for i, userName := range userNames {
 		user := data.FindUserByName(userName)
 		if user == nil {
@@ -76,7 +85,7 @@ func handleMatch(args []string) string {
 		Scores:    scores,
 		PTs:       pts,
 		Rankings:  rankings,
-		Timestamp: time.Now(),
+		Timestamp: matchtime,
 	}
 	
 	data.MahjongData.Matches[match.ID] = match
@@ -103,6 +112,7 @@ func handleMatch(args []string) string {
 		result += fmt.Sprintf("%s %s: %d点 → %.1fPT (持点%.1f + 马点%.1f)\n", 
 			rankSymbol, player, scores[i], pts[i], utils.ParseRankPoints(scores[i]), pts[i]-utils.ParseRankPoints(scores[i]))
 	}
+	result += fmt.Sprintf("对局ID: %s",match.ID)
 	
 	return result
 }

@@ -237,7 +237,8 @@ func handleGroupMessage(message *WSMessage) {
 	   strings.HasPrefix(textContent, "/help") ||
 	   strings.HasPrefix(textContent, "/rank") ||
 	   strings.HasPrefix(textContent, "/list") ||
-	   strings.HasPrefix(textContent, "/punish") {
+	   strings.HasPrefix(textContent, "/punish") ||
+	   strings.HasPrefix(textContent, "/delete") {
 		
 		log.Printf("处理麻将命令: %s", textContent)
 		
@@ -249,22 +250,7 @@ func handleGroupMessage(message *WSMessage) {
 			log.Printf("发送群消息失败: %v", err)
 		}
 	}
-	// if isMentionedBot(message){
-	// 	// 如果不是麻将命令，可以提供帮助信息
-	// 	helpMsg := "请使用以下命令:\n" +
-	// 		"/register [用户名] - 注册用户\n" +
-	// 		"/match [用户1] [用户2] [用户3] [用户4] [点数1] [点数2] [点数3] [点数4] - 记录对局\n" +
-	// 		"/insight pt [用户名] - 查询统计\n" +
-	// 		"/record 役满 [用户名] [役满名称] [日期] - 记录役满\n" +
-	// 		"/record 奇闻 [用户名] [内容] [日期] - 记录奇闻\n" +
-	// 		"/insight 役满 - 查询役满记录\n" +
-	// 		"/insight 奇闻 - 查询奇闻记录\n" +
-	// 		"/help - 查看详细帮助"
-		
-	// 	if err := sendGroupMessage(message.GroupID, helpMsg); err != nil {
-	// 		log.Printf("发送帮助消息失败: %v", err)
-	// 	}
-	// }
+
 }
 
 // 健康检查HTTP服务器（可选，用于监控）

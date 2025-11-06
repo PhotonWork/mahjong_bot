@@ -18,7 +18,7 @@ func HandleMahjongCommand(message string) string {
 		return handleRegister(args[0])
 		
 	case "/match":
-		if len(args) != 8 {
+		if len(args) < 8 {
 			return "用法: /match [用户1] [用户2] [用户3] [用户4] [点数1] [点数2] [点数3] [点数4]"
 		}
 		return handleMatch(args)
@@ -77,26 +77,28 @@ func HandleMahjongCommand(message string) string {
 		
 	case "/rank":
 		return handleRank()
+	case "/delete":
+		return HandleDelete(args)
 	case "/punish":
 		if len(args) != 3 {
 			return "用法: /punish [选手] [惩罚原因] [日期(YYYY/MM/DD)]"
 		}
 		return handlePunish(args[0], args[1], args[2])	
 	case "/help":
-		return getHelpMessage() 
+		return GetHelpMessage() 
 	default:
 		return "未知命令，输入 /help 查看帮助"
 	}
 }
 
-func getHelpMessage() string {
+func GetHelpMessage() string {
 	return `麻将对局记录机器人使用说明:
 
 1. 注册用户
    /register [用户名]
 
 2. 记录对局
-   /match [用户1] [用户2] [用户3] [用户4] [点数1] [点数2] [点数3] [点数4]
+   /match [用户1] [用户2] [用户3] [用户4] [点数1] [点数2] [点数3] [点数4] [日期(可选)]
 
 3. 查询统计
    /insight pt [用户名]
@@ -115,6 +117,12 @@ func getHelpMessage() string {
 6. 惩罚记录
    /punish [选手] [惩罚原因] [日期]
 
+7. 删除记录
+   /delete match [对局ID] - 删除对局记录
+   /delete punish [惩罚ID] - 删除惩罚记录
+   /delete list matches - 查看所有对局记录及ID
+   /delete list punishes - 查看所有惩罚记录及ID
+
 示例:
 /register 张三
 /match 张三 李四 王五 赵六 35000 28000 24000 13000
@@ -123,5 +131,7 @@ func getHelpMessage() string {
 /rank
 /record 役满 张三 四暗刻 2025/11/6
 /record 奇闻 张三 单骑绝张岭上开花 2025/11/6
-/punish 张三 迟到 2025/11/6`
+/punish 张三 迟到 2025/11/6
+/delete list matches
+/delete match 123456789`
 }

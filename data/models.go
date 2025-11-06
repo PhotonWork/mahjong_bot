@@ -12,7 +12,7 @@ type Match struct {
 	Scores    []int     `json:"scores"`
 	PTs       []float64 `json:"pts"`
 	Rankings  []int     `json:"rankings"`
-	Timestamp time.Time `json:"timestamp"`
+	// Timestamp time.Time `json:"timestamp"`
 	Timestamp time.Time `json:"date"`
 }
 type PunishRecord struct {

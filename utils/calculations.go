@@ -165,3 +165,35 @@ func UpdateUserPunishStats(userID string, punishPT float64) {
 	
 	data.MahjongData.UserStats[userID] = stats
 }
+// 为删除操作更新用户统计（减去PT和次数）
+func UpdateUserStatsForDeletion(userID string, pt float64, rank int) {
+	data.DataLock.Lock()
+	defer data.DataLock.Unlock()
+	
+	stats, exists := data.MahjongData.UserStats[userID]
+	if !exists {
+		return // 如果用户统计不存在，无需操作
+	}
+	
+	// 减去PT，减少对局数
+	stats.TotalPT -= pt
+	stats.TotalMatches--
+	
+	// 更新顺位计数
+	if rank >= 1 && rank <= 4 {
+		stats.RankCount[rank-1]--
+		// 确保计数不为负
+		if stats.RankCount[rank-1] < 0 {
+			stats.RankCount[rank-1] = 0
+		}
+	}
+	
+	stats.LastUpdated = time.Now()
+	
+	// 如果对局数为0，可以选择删除统计记录，或者保留
+	if stats.TotalMatches <= 0 {
+		delete(data.MahjongData.UserStats, userID)
+	} else {
+		data.MahjongData.UserStats[userID] = stats
+	}
+}

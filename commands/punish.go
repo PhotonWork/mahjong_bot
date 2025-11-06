@@ -43,8 +43,8 @@ func handlePunish(userName, reason, dateStr string) string {
 	
 	data.SaveMahjongDataUnlocked()
 	
-	return fmt.Sprintf("⚠️ 已记录对 %s 的惩罚:\n原因: %s\n扣除PT: -20.0\n时间: %s", 
-		user.Name, reason, date.Format("2006年1月2日"))
+	return fmt.Sprintf("⚠️ 已记录对 %s 的惩罚:\n原因: %s\n扣除PT: -20.0\n时间: %s\n惩罚ID:%s", 
+		user.Name, reason, date.Format("2006年1月2日"),punishRecord.ID)
 }
 
 // 处理惩罚记录查询（可选功能）
